@@ -113,7 +113,7 @@ $('refreshBtn').onclick=loadList;
 auth.onAuthStateChanged(function(user){
   var admin=user&&user.email&&user.email.toLowerCase()===ADMIN_EMAIL;
   $('loginCard').style.display=admin?'none':'block';
-  $('panelCard').style.display=admin?'block':'none';
+  $('panelCard').style.display=admin?'block':'none';$('recordsCard').style.display=admin?'block':'none';if(admin)loadRecords();
   if(admin){$('who').textContent='লগইন: '+user.email;loadList()}
   else if(user){setMsg('loginMsg','এই ইমেইল অ্যাডমিন নয়।',false);auth.signOut()}
 });

@@ -58,6 +58,31 @@ a{color:#0b2a5b;font-weight:700}
     <div id="list"><p class="meta">লোড হচ্ছে…</p></div>
     <div class="msg" id="panelMsg"></div>
   </section>
+
+  <section class="card" id="recordsCard" style="display:none">
+    <h2 style="margin-top:0">তথ্য এডিট — নতুন যুক্ত, সংশোধন, ডিলিট</h2>
+    <input type="hidden" id="rId">
+    <label>নাম</label><input id="rName">
+    <label>বয়স</label><input id="rAge" type="number" min="0" max="130">
+    <label>লিঙ্গ</label><select id="rGender"><option>পুরুষ</option><option>নারী</option></select>
+    <label>বিভাগ</label><input id="rDivision" placeholder="সিলেট">
+    <label>জেলা</label><input id="rDistrict" placeholder="সিলেট">
+    <label>উপজেলা</label><input id="rUpazila" placeholder="জকিগঞ্জ">
+    <label>ইউনিয়ন</label><input id="rUnion">
+    <label>ঠিকানা</label><input id="rAddress">
+    <label>মৃত্যুর কারণ</label><input id="rCause">
+    <label>মৃত্যুর তারিখ</label><input id="rDate" type="date">
+    <label>মৃত্যুর সময়</label><input id="rTime" type="time">
+    <label>জানাজা/দাফনের স্থান</label><input id="rJanazaPlace">
+    <label>সূত্র</label><input id="rSource">
+    <div class="row" style="justify-content:flex-start">
+      <button id="rSave" class="gold">সংরক্ষণ করুন</button>
+      <button id="rClear" class="ghost">নতুন ফর্ম</button>
+    </div>
+    <div class="msg" id="rMsg"></div>
+    <h3>সংরক্ষিত তথ্য</h3>
+    <div id="rList"><p class="meta">লোড হচ্ছে…</p></div>
+  </section>
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -120,6 +145,42 @@ function loadList(){
   })
   .catch(function(e){$('list').innerHTML='<p class="meta">লোড হয়নি: '+esc(e.message)+'</p>'});
 }
+
+var RECORDS=[];
+function loadRecords(){
+  db.collection('records').orderBy('createdAt','desc').limit(200).get().then(function(snap){
+    RECORDS=[];var html='';
+    snap.forEach(function(doc){var r=doc.data();r._id=doc.id;RECORDS.push(r);
+      html+='<div class="sub-item"><p><b>'+esc(r.name||'')+'</b> ('+esc(r.age||'')+', '+esc(r.gender||'')+')</p><p class="meta">'+esc([r.union,r.upazila,r.district,r.division].filter(Boolean).join(', '))+' · '+esc(r.date||'')+'</p><button class="small ghost" data-edit="'+doc.id+'">সংশোধন</button> <button class="small danger" data-rdel="'+doc.id+'">ডিলিট</button></div>';
+    });
+    $('rList').innerHTML=html||'<p class="meta">এখনো কোনো তথ্য সংরক্ষিত নেই। উপরে নতুন তথ্য যুক্ত করুন।</p>';
+    document.querySelectorAll('[data-edit]').forEach(function(b){b.onclick=function(){
+      var r=RECORDS.find(function(x){return x._id===b.getAttribute('data-edit')});if(!r)return;
+      $('rId').value=r._id;$('rName').value=r.name||'';$('rAge').value=r.age||'';$('rGender').value=r.gender||'পুরুষ';
+      $('rDivision').value=r.division||'';$('rDistrict').value=r.district||'';$('rUpazila').value=r.upazila||'';$('rUnion').value=r.union||'';
+      $('rAddress').value=r.address||'';$('rCause').value=r.cause||'';$('rDate').value=r.date||'';$('rTime').value=r.time||'';
+      $('rJanazaPlace').value=r.janazaPlace||'';$('rSource').value=r.source||'';
+      window.scrollTo(0,$('recordsCard').offsetTop);
+    }});
+    document.querySelectorAll('[data-rdel]').forEach(function(b){b.onclick=function(){
+      if(!confirm('এই তথ্য ডিলিট করবেন?'))return;
+      db.collection('records').doc(b.getAttribute('data-rdel')).delete().then(loadRecords);
+    }});
+  }).catch(function(e){$('rList').innerHTML='<p class="meta">লোড হয়নি: '+esc(e.message)+'</p>'});
+}
+$('rClear').onclick=function(){['rId','rName','rAge','rDivision','rDistrict','rUpazila','rUnion','rAddress','rCause','rDate','rTime','rJanazaPlace','rSource'].forEach(function(i){$(i).value=''});setMsg('rMsg','',true)};
+$('rSave').onclick=function(){
+  var data={name:$('rName').value.trim(),age:parseInt($('rAge').value,10)||0,gender:$('rGender').value,
+    division:$('rDivision').value.trim(),district:$('rDistrict').value.trim(),upazila:$('rUpazila').value.trim(),union:$('rUnion').value.trim(),
+    address:$('rAddress').value.trim(),cause:$('rCause').value.trim(),date:$('rDate').value,time:$('rTime').value,
+    janazaPlace:$('rJanazaPlace').value.trim(),source:$('rSource').value.trim(),status:'approved',pub:true,
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+  if(!data.name){setMsg('rMsg','নাম দিন।',false);return}
+  var id=$('rId').value;
+  var p=id?db.collection('records').doc(id).set(data,{merge:true}):db.collection('records').add(Object.assign(data,{createdAt:firebase.firestore.FieldValue.serverTimestamp()}));
+  p.then(function(){setMsg('rMsg','সংরক্ষণ হয়েছে। ওয়েবসাইটে দেখাবে।',true);$('rClear').onclick();loadRecords()})
+   .catch(function(e){setMsg('rMsg','সংরক্ষণ হয়নি: '+e.message,false)});
+};
 </script>
 </body>
 </html>

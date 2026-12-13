@@ -496,6 +496,7 @@ const KEY="proyan_v5";let R=[],FR=[],isAdmin=false,page=1;const PER=20;
 function load(){try{const s=localStorage.getItem(KEY);R=s?JSON.parse(s):null}catch(e){R=null}
  if(!Array.isArray(R)||!R.length){R=seedSamples();save()}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}}
+window.__paMergeRemote=function(remote){remote.forEach(function(r){if(!R.find(function(x){return String(x.id)===String(r.id)}))R.unshift(r)});save();if(typeof apply==="function")apply();if(typeof kpis==="function")kpis()};
 function toast(k,err){const e=document.createElement("div");if(err)e.className="err";e.textContent=t(k);$("toast").appendChild(e);setTimeout(()=>e.remove(),3500)}
 const ok=()=>R.filter(r=>r.status=="approved"&&r.pub!==false);
 const show=id=>$(id).classList.remove("hide"),hideM=id=>$(id).classList.add("hide");

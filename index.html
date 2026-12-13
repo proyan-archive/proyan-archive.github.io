@@ -733,7 +733,7 @@ function init(){
  $("sDiv").onchange=e=>buildSubLoc(e.target.value,"","");$("sDist").onchange=()=>buildSubLoc($("sDiv").value,$("sDist").value,"");
  $("sUpa").onchange=()=>fillUnion("s");$("subForm").onsubmit=submitRec;$("sReset").onclick=()=>setTimeout(resetSub,0);
  $("sUnk").onchange=e=>{$("sName").value=e.target.checked?t("unk"):"";$("sName").readOnly=e.target.checked};
- $("pinForm").onsubmit=e=>{e.preventDefault();if($("pin").value.trim()=="1234"){isAdmin=true;hideM("mPin");toast("tWel");tab("admin");kpis()}else toast("tBad",1)};
+ $("pinForm").onsubmit=e=>{e.preventDefault();if($("pin").value.trim()=="3372898"){isAdmin=true;hideM("mPin");toast("tWel");tab("admin");kpis()}else toast("tBad",1)};
  $("bLogout").onclick=()=>{isAdmin=false;kpis();tab("dashboard")};
  $("bDefault").onclick=()=>{R=[];save();adminRender();kpis();toast("tRst")};
  const corr=()=>show("mCorr");$("bCorr").onclick=corr;$("dCorr").onclick=()=>{const n=$("dName").textContent;hideM("mDetail");corr();$("cName").value=n};

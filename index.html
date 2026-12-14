@@ -100,6 +100,7 @@ tbody tr:nth-child(even){background:color-mix(in srgb,var(--soft) 45%,transparen
  .cards td{display:flex;justify-content:space-between;gap:14px;border:0;padding:6px 0;text-align:right}
  .cards td::before{content:attr(data-label);color:var(--mut);font-size:12px;font-weight:600;text-align:left;flex:none}
  .cards td .sub{display:block}
+ .cards td.ph:empty{display:none}
 }
 @media print{.demo,.util,nav,.panel:not(.pol):has(#fSearch),.acts,footer button{display:none!important}body{background:#fff}}
 
@@ -141,6 +142,7 @@ footer{background:var(--card)}
 #subForm textarea{width:100%;font:inherit;color:var(--ink);background:var(--in);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:76px}
 </style>
 <style>
+.thumb{width:44px;height:44px;border-radius:8px;object-fit:cover;display:block}
 /* date/time picker fix */
 :root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:dark}
 input[type=date],input[type=time],input[type=datetime-local]{cursor:pointer}
@@ -208,7 +210,7 @@ input::-webkit-calendar-picker-indicator{opacity:1;cursor:pointer}
  </div>
  <div class="panel" style="padding:0;overflow:hidden">
   <div class="tw cards"><table>
-   <thead><tr><th data-i="hSl"></th><th data-i="hName"></th><th data-i="hAge"></th><th data-i="hGen"></th><th data-i="hAddr"></th><th data-i="hCause"></th><th data-i="hPlace"></th><th data-i="hDate"></th><th data-i="hTime"></th><th data-i="hSrc"></th></tr></thead>
+   <thead><tr><th data-i="hSl"></th><th data-i="hPhoto"></th><th data-i="hName"></th><th data-i="hAge"></th><th data-i="hGen"></th><th data-i="hAddr"></th><th data-i="hCause"></th><th data-i="hPlace"></th><th data-i="hDate"></th><th data-i="hTime"></th><th data-i="hSrc"></th></tr></thead>
    <tbody id="tbody"></tbody>
   </table></div>
   <div id="empty" class="empty hide"><b data-i="eT"></b><br><span data-i="eS"></span></div>
@@ -336,7 +338,7 @@ kToday:"আজ",kYest:"গতকাল",kMonth:"চলতি মাস",kTotal:"
 quick:"বিভাগ অনুযায়ী দ্রুত বাছাই",lSearch:"নাম / এলাকা / সূত্র",pSearch:"খুঁজুন...",lDiv:"বিভাগ",lDist:"জেলা",lUpa:"উপজেলা / থানা",lCause:"মৃত্যুর কারণ",lAge:"বয়সের ধরন",lAge2:"বয়স (বছর)",lGen:"লিঙ্গ",lDate:"মৃত্যুর তারিখ",lTime:"মৃত্যুর সময়",
 aDiv:"সকল বিভাগ",aDist:"সকল জেলা",aUpa:"সকল উপজেলা",aCause:"সকল কারণ",aAge:"সকল বয়স",aGen:"সকল",
 bToday:"আজ",bYest:"গতকাল",bCsv:"CSV ডাউনলোড",bReset:"রিসেট",
-hSl:"ক্রমিক",hName:"নাম",hAge:"বয়স",hGen:"লিঙ্গ",hAddr:"ঠিকানা",hCause:"মৃত্যুর কারণ",hDate:"মৃত্যুর তারিখ",hTime:"মৃত্যুর সময়",hSrc:"সূত্র",
+hSl:"ক্রমিক",hPhoto:"ছবি",hName:"নাম",hAge:"বয়স",hGen:"লিঙ্গ",hAddr:"ঠিকানা",hCause:"মৃত্যুর কারণ",hDate:"মৃত্যুর তারিখ",hTime:"মৃত্যুর সময়",hSrc:"সূত্র",
 eT:"কোনো রেকর্ড মেলেনি।",eS:"ফিল্টার কমিয়ে আবার খুঁজুন।",prev:"← আগের",next:"পরের →",yrs:"বছর",male:"পুরুষ",female:"নারী",
 cCause:"কারণ অনুযায়ী",cAge:"বয়স অনুযায়ী",cGen:"লিঙ্গ অনুযায়ী",cDiv:"বিভাগ অনুযায়ী (ক্লিক করে তালিকা দেখুন)",
 fTitle:"নতুন তথ্য জমা দিন",fSub:"নির্ভরযোগ্য সূত্রসহ তথ্য দিন। অ্যাডমিন যাচাইয়ের পর প্রকাশিত হবে।",fName:"মৃত ব্যক্তির নাম",fUnk:"অজ্ঞাতনামা",fUnion:"ইউনিয়ন (ঐচ্ছিক)",tFut:"ভবিষ্যতের তারিখ বা সময় দেওয়া যাবে না।",corrList:"সংশোধনের আবেদন",noCorr:"কোনো আবেদন নেই।",solved:"সমাধান হয়েছে",secLoc:"১. এলাকা নির্বাচন",secPerson:"২. ব্যক্তির তথ্য",secDeath:"৩. মৃত্যুর তথ্য ও সূত্র",lPlace:"মৃত্যুর স্থান",hPlace:"মৃত্যুর স্থান",fPlaceNote:"স্থানের বিবরণ (ঐচ্ছিক)",pPlaceNote:"যেমন: ঢাকা মেডিকেল কলেজ হাসপাতাল",lUnion:"ইউনিয়ন",aUnion:"সকল ইউনিয়ন",selUnion:"ইউনিয়ন বাছাই করুন",hUnion:"ইউনিয়ন",fAddr:"গ্রাম / ওয়ার্ড / মহল্লা",fSrc:"তথ্যের সূত্র",pSrc:"পত্রিকা, হাসপাতাল বা ইউনিয়ন পরিষদ",fClear:"মুছুন",fSend:"জমা দিন",
@@ -355,7 +357,7 @@ kToday:"Today",kYest:"Yesterday",kMonth:"This month",kTotal:"Total records",kAge
 quick:"Quick filter by division",lSearch:"Name / area / source",pSearch:"Search...",lDiv:"Division",lDist:"District",lUpa:"Upazila / Thana",lCause:"Cause of death",lAge:"Age group",lAge2:"Age (years)",lGen:"Gender",lDate:"Date of death",lTime:"Time of death",
 aDiv:"All divisions",aDist:"All districts",aUpa:"All upazilas",aCause:"All causes",aAge:"All ages",aGen:"All",
 bToday:"Today",bYest:"Yesterday",bCsv:"Download CSV",bReset:"Reset",
-hSl:"No.",hName:"Name",hAge:"Age",hGen:"Gender",hAddr:"Address",hCause:"Cause of death",hDate:"Date of death",hTime:"Time of death",hSrc:"Source",
+hSl:"No.",hPhoto:"Photo",hName:"Name",hAge:"Age",hGen:"Gender",hAddr:"Address",hCause:"Cause of death",hDate:"Date of death",hTime:"Time of death",hSrc:"Source",
 eT:"No records found.",eS:"Remove some filters and try again.",prev:"← Previous",next:"Next →",yrs:"yrs",male:"Male",female:"Female",
 cCause:"By cause",cAge:"By age group",cGen:"By gender",cDiv:"By division (click to view records)",
 fTitle:"Submit new record",fSub:"Provide a reliable source. Records are published after admin review.",fName:"Name of deceased",fUnk:"Unidentified body",fUnion:"Union (optional)",tFut:"A future date or time is not allowed.",corrList:"Correction requests",noCorr:"No requests.",solved:"Mark resolved",secLoc:"1. Location",secPerson:"2. Personal details",secDeath:"3. Death details & source",lPlace:"Place of death",hPlace:"Place of death",fPlaceNote:"Place details (optional)",pPlaceNote:"e.g. Dhaka Medical College Hospital",lUnion:"Union",aUnion:"All unions",selUnion:"Select union",hUnion:"Union",fAddr:"Village / ward / neighbourhood",fSrc:"Source of information",pSrc:"Newspaper, hospital or union parishad",fClear:"Clear",fSend:"Submit",
@@ -558,7 +560,7 @@ function table(){
  FR.slice(s,e).forEach((r,i)=>{const tr=document.createElement("tr");tr.tabIndex=0;
   tr.onclick=()=>detail(r.id);tr.onkeydown=ev=>{if(ev.key=="Enter")detail(r.id)};
   const L=["hSl","hName","hAge","hGen","hAddr","hCause","hPlace","hDate","hTime","hSrc"].map(k=>" data-label='"+esc(t(k))+"'");
-  tr.innerHTML="<td"+L[0]+">"+nb(s+i+1)+"</td><td"+L[1]+"><b>"+esc(ln(r.name))+"</b></td><td"+L[2]+" class='nw'>"+nb(r.age)+" "+t("yrs")+"</td><td"+L[3]+"><span class='tag "+(r.gender=="নারী"?"f":"m")+"'>"+esc(ln(r.gender))+"</span></td><td"+L[4]+">"+esc(ln(r.address))+"<br><small class='sub'>"+(r.union?esc(r.union)+", ":"")+esc(ln(r.upazila))+", "+esc(ln(r.district))+"</small></td><td"+L[5]+"><span class='tag "+cb(r.cause)+"'>"+esc(ln(r.cause))+"</span></td><td"+L[6]+">"+esc(plc(r))+"</td><td"+L[7]+" class='nw'>"+fdate(r.date)+"</td><td"+L[8]+" class='nw'><b>"+ftime(r.time)+"</b></td><td"+L[9]+"><small>"+esc(ln(r.source))+"</small></td>";
+  tr.innerHTML="<td"+L[0]+">"+nb(s+i+1)+"</td><td class='ph' data-label='"+esc(t("hPhoto"))+"'>"+(String(r.photo||"").startsWith("data:image/")?"<img class='thumb' alt='' src='"+esc(r.photo)+"'>":"")+"</td><td"+L[1]+"><b>"+esc(ln(r.name))+"</b></td><td"+L[2]+" class='nw'>"+nb(r.age)+" "+t("yrs")+"</td><td"+L[3]+"><span class='tag "+(r.gender=="নারী"?"f":"m")+"'>"+esc(ln(r.gender))+"</span></td><td"+L[4]+">"+esc(ln(r.address))+"<br><small class='sub'>"+(r.union?esc(r.union)+", ":"")+esc(ln(r.upazila))+", "+esc(ln(r.district))+"</small></td><td"+L[5]+"><span class='tag "+cb(r.cause)+"'>"+esc(ln(r.cause))+"</span></td><td"+L[6]+">"+esc(plc(r))+"</td><td"+L[7]+" class='nw'>"+fdate(r.date)+"</td><td"+L[8]+" class='nw'><b>"+ftime(r.time)+"</b></td><td"+L[9]+"><small>"+esc(ln(r.source))+"</small></td>";
   tb.appendChild(tr)});
  $("pg").innerHTML="<span>"+nb(s+1)+"–"+nb(e)+" / "+nb(n)+"</span><span class='acts'><button class='btn' id='pp' "+(page==1?"disabled":"")+">"+t("prev")+"</button><b style='padding:6px 4px'>"+nb(page)+" / "+nb(pages)+"</b><button class='btn' id='pn' "+(page==pages?"disabled":"")+">"+t("next")+"</button></span>";
  $("pp").onclick=()=>{page--;table()};$("pn").onclick=()=>{page++;table()};

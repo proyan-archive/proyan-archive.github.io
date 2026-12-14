@@ -140,6 +140,12 @@ footer{background:var(--card)}
 .corr{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.corr p{margin:4px 0 0;font-size:14px;white-space:pre-wrap}
 #subForm textarea{width:100%;font:inherit;color:var(--ink);background:var(--in);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:76px}
 </style>
+<style>
+/* date/time picker fix */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:dark}
+input[type=date],input[type=time],input[type=datetime-local]{cursor:pointer}
+input::-webkit-calendar-picker-indicator{opacity:1;cursor:pointer}
+</style>
 </head>
 <body>
 <div style="max-width:1200px;margin:0 auto;padding:12px 16px 0"><img src="banner.png" alt="প্রয়াণ আর্কাইভ | Proyan Archive" style="width:100%;border-radius:16px;display:block"></div>
@@ -747,5 +753,9 @@ init();loadGeo();
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="firebase-live.js?v=1"></script>
+<script>
+// click anywhere on a date/time box to open the picker
+document.addEventListener("click",e=>{const el=e.target.closest("input[type=date],input[type=time],input[type=datetime-local]");if(el&&el.showPicker){try{el.showPicker()}catch(_){}}});
+</script>
 </body>
 </html>

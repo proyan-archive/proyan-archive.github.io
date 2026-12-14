@@ -470,38 +470,13 @@ function ftime(s){if(!s)return"—";const[h,m]=s.split(":").map(Number),h12=h%12
  return p+" "+bnN(pad(h12)+":"+pad(m))}
 const plc=r=>r.place?ln(r.place)+(r.placeNote?" — "+r.placeNote:""):"—";
 const ageGrp=a=>a<=12?"0-12":a<=25?"13-25":a<=40?"26-40":a<=60?"41-60":"60+";
-function sample(){
- const M="আব্দুর রহমান|Abdur Rahman,সাইফুল ইসলাম|Saiful Islam,রফিকুল ইসলাম|Rafiqul Islam,জহিরুল হক|Zahirul Haque,নূরুল আমিন|Nurul Amin,কামরুল হাসান|Kamrul Hasan,শফিকুল আলম|Shafiqul Alam,মাহবুবুর রহমান|Mahbubur Rahman,নজরুল ইসলাম|Nazrul Islam,দেলোয়ার হোসেন|Delwar Hossain,মিজানুর রহমান|Mizanur Rahman,আনোয়ার হোসেন|Anwar Hossain".split(",");
- const F="ফাতেমা বেগম|Fatema Begum,রহিমা খাতুন|Rahima Khatun,নূরজাহান বেগম|Nurjahan Begum,রোকেয়া বেগম|Rokeya Begum,হালিমা খাতুন|Halima Khatun,আমেনা খাতুন|Amena Khatun,সালমা আক্তার|Salma Akter,জাহানারা বেগম|Jahanara Begum,ফিরোজা বেগম|Firoza Begum,তাহমিনা খাতুন|Tahmina Khatun".split(",");
- const A="পূর্ব পাড়া, ওয়ার্ড-০৩|East Para, Ward-03,দক্ষিণ গ্রাম|South Village,কলেজ রোড|College Road,উত্তর মহল্লা, ওয়ার্ড-০৭|North Mahalla, Ward-07,বাজার রোড সংলগ্ন|Near Bazar Road,পশ্চিম পাড়া|West Para,স্টেশন রোড|Station Road,মধ্যপাড়া|Madhyapara".split(",");
- [M,F,A].forEach(l=>l.forEach((x,i)=>{const[b,e]=x.split("|");EN[b]=e;l[i]=b}));
- let s=7,id=1,out=[];
- DIVS.forEach(d=>Object.keys(LOC[d]).forEach(z=>upas(d,z).forEach(u=>{
-  for(let i=0;i<2+(s%2);i++){
-   s=(s*31+id*7+i)%9973;
-   const f=s%3==0,k=s%10,P=f?F:M;
-   const age=k==0?4+s%8:k<3?16+s%10:k<5?27+s%14:k<8?42+s%19:61+s%28;
-   let c=CAUSES[(s+i)%5];if(age>=65&&s%2==0)c=CAUSES[0];if(age>=15&&age<=35&&s%3==0)c=CAUSES[2];
-   out.push({id:id++,name:P[s%P.length],age,gender:f?"নারী":"পুরুষ",division:d,district:z,upazila:u,address:A[s%A.length],cause:c,date:iso(new Date(NOW.getTime()-(s%9)*864e5)),time:pad(s%24)+":"+pad((s*7)%60),place:c==CAUSES[2]?PLACES[2]:PLACES[s%2],source:"নমুনা ডেটা (কাল্পনিক)",status:"approved"});
-  }})));
- return out;
-}
-
-function seedSamples(){
- const names=["আব্দুর রহমান","ফাতেমা বেগম","সাইফুল ইসলাম","রহিমা খাতুন","রফিকুল ইসলাম","নূরজাহান বেগম","জহিরুল হক","রোকেয়া বেগম","নূরুল আমিন","হালিমা খাতুন","কামরুল হাসান","আমেনা খাতুন"];
- const causes=CAUSES;let id=1;const out=[];
- Object.keys(UN_EMBED).forEach(k=>{const[d,z,u]=k.split("|");UN_EMBED[k].forEach(un=>{
-  const n=3+(id%2);
-  for(let i=0;i<n;i++){const s=id*7+i*13;out.push({id:id++,name:names[s%names.length],age:25+(s%60),gender:s%2?"নারী":"পুরুষ",division:d,district:z,upazila:u,union:un,address:"নমুনা ঠিকানা",cause:causes[s%causes.length],date:iso(new Date(NOW.getTime()-(s%28)*864e5)),time:pad(s%24)+":"+pad((s*7)%60),place:PLACES[s%PLACES.length],source:"নমুনা ডেটা",status:"approved",pub:true})}
- })});
- return out;
-}
 // ---------- স্টেট ----------
 const KEY="proyan_v5";let R=[],FR=[],isAdmin=false,page=1;const PER=20;
-function load(){try{const s=localStorage.getItem(KEY);R=s?JSON.parse(s):null}catch(e){R=null}
- if(!Array.isArray(R)||!R.length){R=seedSamples();save()}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}}
-window.__paMergeRemote=function(remote){remote.forEach(function(r){if(!R.find(function(x){return String(x.id)===String(r.id)}))R.unshift(r)});save();if(typeof apply==="function")apply();if(typeof kpis==="function")kpis()};
+// only records added in the admin panel (Firestore "records") are shown
+function load(){try{R=JSON.parse(localStorage.getItem("proyan_remote_records"))}catch(e){R=null}
+ if(!Array.isArray(R))R=[];try{localStorage.removeItem(KEY)}catch(e){}}
+function save(){}
+window.__paMergeRemote=function(remote){R=remote;rebuildAll()};
 function toast(k,err){const e=document.createElement("div");if(err)e.className="err";e.textContent=t(k);$("toast").appendChild(e);setTimeout(()=>e.remove(),3500)}
 const ok=()=>R.filter(r=>r.status=="approved"&&r.pub!==false);
 const show=id=>$(id).classList.remove("hide"),hideM=id=>$(id).classList.add("hide");
@@ -751,7 +726,7 @@ init();loadGeo();
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="firebase-live.js?v=1"></script>
+<script src="firebase-live.js?v=2"></script>
 <script>
 // click anywhere on a date/time box to open the picker
 document.addEventListener("click",e=>{const el=e.target.closest("input[type=date],input[type=time],input[type=datetime-local]");if(el&&el.showPicker){try{el.showPicker()}catch(_){}}});

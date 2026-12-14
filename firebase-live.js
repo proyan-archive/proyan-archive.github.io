@@ -12,7 +12,7 @@
     db.collection('records').get().then(function(snap){
       var remote=[];snap.forEach(function(doc){var r=doc.data();r.id=doc.id;remote.push(r)});
       try{localStorage.setItem('proyan_remote_records',JSON.stringify(remote))}catch(e){}
-      if(remote.length&&window.__paMergeRemote)window.__paMergeRemote(remote);
+      if(window.__paMergeRemote)window.__paMergeRemote(remote);
     }).catch(function(){});
     var form=document.getElementById('subForm');
     if(form){

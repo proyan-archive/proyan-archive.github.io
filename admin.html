@@ -70,7 +70,8 @@ a{color:#0b2a5b;font-weight:700}
     <label>উপজেলা</label><input id="rUpazila" placeholder="জকিগঞ্জ">
     <label>ইউনিয়ন</label><input id="rUnion">
     <label>ঠিকানা</label><input id="rAddress">
-    <label>মৃত্যুর কারণ</label><input id="rCause">
+    <label>মৃত্যুর কারণ</label><input id="rCause" list="causeList"><datalist id="causeList"><option>স্বাভাবিক / বার্ধক্যজনিত</option><option>হৃদরোগ ও স্ট্রোক</option><option>সড়ক দুর্ঘটনা</option><option>রোগব্যাধি</option><option>অপমৃত্যু</option></datalist>
+    <label>মৃত্যুর স্থান</label><select id="rPlace"><option value="">নির্বাচন করুন</option><option>বাড়ি</option><option>হাসপাতাল / ক্লিনিক</option><option>সড়ক / মহাসড়ক</option><option>কর্মস্থল</option><option>নদী / জলাশয়</option><option>অন্যান্য</option></select>
     <label>মৃত্যুর তারিখ</label><input id="rDate" type="date">
     <label>মৃত্যুর সময়</label><input id="rTime" type="time">
     <label>জানাজা/দাফনের স্থান</label><input id="rJanazaPlace">
@@ -158,7 +159,7 @@ function loadRecords(){
       var r=RECORDS.find(function(x){return x._id===b.getAttribute('data-edit')});if(!r)return;
       $('rId').value=r._id;$('rName').value=r.name||'';$('rAge').value=r.age||'';$('rGender').value=r.gender||'পুরুষ';
       $('rDivision').value=r.division||'';$('rDistrict').value=r.district||'';$('rUpazila').value=r.upazila||'';$('rUnion').value=r.union||'';
-      $('rAddress').value=r.address||'';$('rCause').value=r.cause||'';$('rDate').value=r.date||'';$('rTime').value=r.time||'';
+      $('rAddress').value=r.address||'';$('rCause').value=r.cause||'';$('rPlace').value=r.place||'';$('rDate').value=r.date||'';$('rTime').value=r.time||'';
       $('rJanazaPlace').value=r.janazaPlace||'';$('rSource').value=r.source||'';
       window.scrollTo(0,$('recordsCard').offsetTop);
     }});
@@ -168,11 +169,11 @@ function loadRecords(){
     }});
   }).catch(function(e){$('rList').innerHTML='<p class="meta">লোড হয়নি: '+esc(e.message)+'</p>'});
 }
-$('rClear').onclick=function(){['rId','rName','rAge','rDivision','rDistrict','rUpazila','rUnion','rAddress','rCause','rDate','rTime','rJanazaPlace','rSource'].forEach(function(i){$(i).value=''});setMsg('rMsg','',true)};
+$('rClear').onclick=function(){['rId','rName','rAge','rDivision','rDistrict','rUpazila','rUnion','rAddress','rCause','rPlace','rDate','rTime','rJanazaPlace','rSource'].forEach(function(i){$(i).value=''});setMsg('rMsg','',true)};
 $('rSave').onclick=function(){
   var data={name:$('rName').value.trim(),age:parseInt($('rAge').value,10)||0,gender:$('rGender').value,
     division:$('rDivision').value.trim(),district:$('rDistrict').value.trim(),upazila:$('rUpazila').value.trim(),union:$('rUnion').value.trim(),
-    address:$('rAddress').value.trim(),cause:$('rCause').value.trim(),date:$('rDate').value,time:$('rTime').value,
+    address:$('rAddress').value.trim(),cause:$('rCause').value.trim(),place:$('rPlace').value,date:$('rDate').value,time:$('rTime').value,
     janazaPlace:$('rJanazaPlace').value.trim(),source:$('rSource').value.trim(),status:'approved',pub:true,
     updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
   if(!data.name){setMsg('rMsg','নাম দিন।',false);return}

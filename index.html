@@ -647,8 +647,11 @@ $("sPhoto").addEventListener("change",e=>{const f=e.target.files&&e.target.files
  const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const S=360,k=Math.min(1,S/Math.min(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);PHOTO=c.toDataURL("image/jpeg",.8)};im.src=rd.result};rd.readAsDataURL(f)});
 function submitRec(e){e.preventDefault();if(futureBad()){toast("tFut",1);return}
  const o=({id:Date.now(),name:$("sName").value.trim(),age:parseInt($("sAge").value,10),gender:$("sGen").value,division:$("sDiv").value,district:$("sDist").value,upazila:$("sUpa").value,union:$("sUnion").value.trim(),place:$("sPlace").value,placeNote:$("sPlaceNote").value.trim(),address:$("sAddr").value.trim(),cause:$("sCause").value,date:$("sDate").value,time:$("sTime").value,source:$("sSrc").value.trim(),janazaTime:$("sJanazaTime").value,janazaPlace:$("sJanazaPlace").value.trim(),dua:$("sDua").value.trim(),religion:$("sRel").value,photo:PHOTO,famName:$("sFamName").value.trim(),famRel:$("sFamRel").value.trim(),phone:$("sPhone").value.trim(),trx:$("sTrx").value.trim(),pub:$("sPub").checked,consent:$("sConsent").checked,status:isAdmin?"approved":"pending"});
- if(EDIT!=null){const rec=R.find(z=>z.id===EDIT);if(rec){const{id,status,...rest}=o;Object.assign(rec,rest)}EDIT=null;$("sSend").textContent=t("fSend");save();$("subForm").reset();resetSub();toast("tUpd");kpis();tab("dashboard");return}
- R.unshift(o);save();$("subForm").reset();resetSub();toast(isAdmin?"tSubA":"tSub");kpis();tab("dashboard")}
+ // saved to Firestore by firebase-live.js; the form is cleared only after the save succeeds
+ if(!window.__paSubmit){alert("সার্ভারের সাথে সংযোগ হয়নি। ইন্টারনেট দেখে পেজটি রিফ্রেশ করুন।");return}
+ const btn=$("sSend");btn.disabled=true;
+ window.__paSubmit(o,EDIT).then(isAd=>{btn.disabled=false;$("subForm").reset();resetSub();toast(isAd?"tSubA":"tSub");tab("dashboard")})
+  .catch(err=>{btn.disabled=false;alert("সেভ হয়নি: "+err.message)})}
 function editRec(id){const r=R.find(x=>x.id===id);if(!r||!isAdmin)return;EDIT=id;tab("submit");
  $("sName").readOnly=false;$("sUnk").checked=false;$("sName").value=r.name;$("sAge").value=r.age;$("sGen").value=r.gender;$("sDate").value=r.date;$("sTime").value=r.time||"";
  buildSubLoc(r.division,r.district,r.upazila);$("sUnion").value=r.union||"";$("sPlace").value=r.place||"";$("sPlaceNote").value=r.placeNote||"";$("sCause").value=r.cause;$("sAddr").value=r.address;$("sSrc").value=r.source;$("sDua").value=r.dua||"";$("sRel").value=r.religion||"";PHOTO=r.photo||"";$("sFamName").value=r.famName||"";$("sFamRel").value=r.famRel||"";$("sPhone").value=r.phone||"";$("sTrx").value=r.trx||"";$("sPub").checked=r.pub!==false;$("sConsent").checked=true;
@@ -725,8 +728,9 @@ function init(){
 init();loadGeo();
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="firebase-live.js?v=2"></script>
+<script src="firebase-live.js?v=3"></script>
 <script>
 // click anywhere on a date/time box to open the picker
 document.addEventListener("click",e=>{const el=e.target.closest("input[type=date],input[type=time],input[type=datetime-local]");if(el&&el.showPicker){try{el.showPicker()}catch(_){}}});

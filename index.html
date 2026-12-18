@@ -473,12 +473,29 @@ function ftime(s){if(!s)return"—";const[h,m]=s.split(":").map(Number),h12=h%12
 const plc=r=>r.place?ln(r.place)+(r.placeNote?" — "+r.placeNote:""):"—";
 const ageGrp=a=>a<=12?"0-12":a<=25?"13-25":a<=40?"26-40":a<=60?"41-60":"60+";
 // ---------- স্টেট ----------
+const REAL_ZAKIGANJ=[
+{id:"zk-20261201-1",name:"আব্দুল মালেক (মানই মিকার)",age:0,gender:"পুরুষ",division:"সিলেট",district:"সিলেট",upazila:"জকিগঞ্জ",address:"কালিগঞ্জ বাজার",cause:"",date:"2026-12-01",time:"16:15",place:"নিজ বাড়ি",placeNote:"জানাজা: কসকনকপুর সরকারি প্রাথমিক বিদ্যালয় মাঠ, ২ ডিসেম্বর দুপুর ২টা",source:"ফেসবুক পোস্ট: Md Muhibur Rahman",status:"approved",pub:true},
+{id:"zk-20261203-1",name:"সাহাব উদ্দিনের বোন (ঈদগাহ বাজার হাইস্কুলের শিক্ষার্থী)",age:0,gender:"নারী",division:"সিলেট",district:"সিলেট",upazila:"জকিগঞ্জ",address:"ঈদগাহ বাজার",cause:"সড়ক দুর্ঘটনা",date:"2026-12-03",time:"",place:"শেওলা-জকিগঞ্জ রোড, মাদারখাল",source:"ফেসবুক পোস্ট: Ahmad Al Mahdi",status:"approved",pub:true},
+{id:"zk-20261204-1",name:"মোঃ রেহান উদ্দিন (গুলজার হুসেনের পিতা)",age:0,gender:"পুরুষ",division:"সিলেট",district:"সিলেট",upazila:"জকিগঞ্জ",address:"আমলশীদ",cause:"",date:"2026-12-04",time:"23:30",place:"",placeNote:"জানাজা: আমলশীদ বড় জামে মসজিদ ঈদগাহ ময়দান, ৫ ডিসেম্বর দুপুর ২টা",source:"ফেসবুক পোস্ট: Al Amin",status:"approved",pub:true},
+{id:"zk-20261205-1",name:"আতিক, জাহেদ ও রফিক আহমদের মাতা",age:0,gender:"নারী",division:"সিলেট",district:"সিলেট",upazila:"জকিগঞ্জ",address:"গঙ্গাজল",cause:"",date:"2026-12-05",time:"",place:"নিজ বাড়ি",placeNote:"জানাজা: গঙ্গাজল হাসানিয়া মাদ্রাসার সামনে, বাদ জোহর ২টা",source:"ফেসবুক পোস্ট: Abdus Shakur (খালাশাশুড়ি)",status:"approved",pub:true},
+{id:"zk-20261205-2",name:"মরহুম আব্দুল মন্নানের স্ত্রী",age:0,gender:"নারী",division:"সিলেট",district:"সিলেট",upazila:"জকিগঞ্জ",address:"মাজবন, বাবুর বাজার",cause:"",date:"2026-12-05",time:"",place:"",placeNote:"জানাজা: মাজবন জামে মসজিদ প্রাঙ্গণ, বাদ জোহর",source:"ফেসবুক পোস্ট: Mohammed Abdul Matin",status:"approved",pub:true},
+{id:"zk-20261206-1",name:"বাহার উদ্দিন বাবু (আব্দুল মজিদের ছেলে)",age:0,gender:"পুরুষ",division:"সিলেট",district:"সিলেট",upazila:"জকিগঞ্জ",address:"সেনাপতিরচক",cause:"সড়ক দুর্ঘটনা",date:"2026-12-06",time:"16:45",place:"বেসরকারি হাসপাতাল, সিলেট",placeNote:"জানাজা: সেনাপতিরচক, রাত ১০টা",source:"ফেসবুক পোস্ট: ZAKIGONJER DAK",status:"approved",pub:true},
+{id:"zk-20261206-2",name:"রুবেল আহমদের মাতা",age:0,gender:"নারী",division:"সিলেট",district:"সিলেট",upazila:"জকিগঞ্জ",address:"",cause:"",date:"2026-12-06",time:"",place:"",placeNote:"জানাজা: নিজ বাড়ির সামনে, বাদ জোহর",source:"ফেসবুক পোস্ট: আলোর সন্ধানে জকিগঞ্জ",status:"approved",pub:true},
+{id:"zk-20261207-1",name:"মোতলুবুর রেজা ও মনসুর আহমেদের মা",age:0,gender:"নারী",division:"সিলেট",district:"সিলেট",upazila:"জকিগঞ্জ",union:"বারহাল",address:"বুরহানপুর বড় বাড়ী",cause:"",date:"2026-12-07",time:"",place:"",source:"ফেসবুক পোস্ট: Mahtab Ahmed Chowdhury",status:"approved",pub:true},
+{id:"zk-20261207-2",name:"বীর মুক্তিযোদ্ধা শোয়েব আহমদ",age:0,gender:"পুরুষ",division:"সিলেট",district:"সিলেট",upazila:"জকিগঞ্জ",union:"কসকনকপুর",address:"পুকরা",cause:"",date:"2026-12-07",time:"",place:"নিজ বাসভবন, কাজিটুলা, সিলেট",placeNote:"জানাজা: কাজিটুলা মসজিদ, সিলেট, ৮ ডিসেম্বর বাদ জোহর",source:"ফেসবুক পোস্ট: জামাল লস্কর",status:"approved",pub:true},
+{id:"zk-20261210-1",name:"খায়রুজ্জামান বাবলুর মাতা (আজাদ বাহার জামালীর শাশুড়ি)",age:0,gender:"নারী",division:"সিলেট",district:"সিলেট",upazila:"জকিগঞ্জ",address:"",cause:"",date:"2026-12-10",time:"",place:"",placeNote:"জানাজা: ইলাবাজ কেন্দ্রীয় জামে মসজিদ, রাত ৯টা",source:"ফেসবুক পোস্ট: অনলাইন সীমান্ত বার্তা",status:"approved",pub:true},
+{id:"zk-20261211-1",name:"মাওঃ আবুল কালাম আজাদ (মুহী উদ্দিন আলতার বড় ভাই)",age:0,gender:"পুরুষ",division:"সিলেট",district:"সিলেট",upazila:"জকিগঞ্জ",address:"বারঠাকুরী উত্তরভাগ",cause:"",date:"2026-12-11",time:"",place:"",placeNote:"জানাজা: নিজ বাড়ির সামনে, বাদ আসর ৪:১৫",source:"ফেসবুক পোস্ট: Mahbub Ahmad Shofiqee",status:"approved",pub:true},
+{id:"zk-20261211-2",name:"আরিফ",age:0,gender:"পুরুষ",division:"সিলেট",district:"সিলেট",upazila:"জকিগঞ্জ",address:"",cause:"সড়ক দুর্ঘটনা",date:"2026-12-11",time:"",place:"",source:"ফেসবুক পোস্ট: Zakigonj Online Tv",status:"approved",pub:true},
+{id:"zk-20261214-1",name:"আলহাজ্ব কাজী নিজাম উদ্দিন",age:0,gender:"পুরুষ",division:"সিলেট",district:"সিলেট",upazila:"জকিগঞ্জ",union:"কাজলসার",address:"আটগ্রাম চারিগ্রাম কাজির পাতন",cause:"বার্ধক্যজনিত রোগ",date:"2026-12-14",time:"09:30",place:"নিজ বাড়ি",placeNote:"জানাজা: কাজিরপাতন নতুন জামে মসজিদ প্রাঙ্গণ, ১৬ ডিসেম্বর বিকাল ২টা",source:"ফেসবুক পোস্ট: Ahmodul Haque Chowdhury Belal",status:"approved",pub:true},
+{id:"zk-20261214-2",name:"আলহাজ্ব আব্দুল কাইয়ুম",age:0,gender:"পুরুষ",division:"সিলেট",district:"সিলেট",upazila:"জকিগঞ্জ",address:"গঙ্গাজল (জায়ফরপুর)",cause:"বার্ধক্যজনিত অসুস্থতা",date:"2026-12-14",time:"",place:"",placeNote:"জানাজা: গঙ্গাজল হাসানিয়া সিনিয়র মাদ্রাসা মাঠ, সকাল ১১টা",source:"ফেসবুক পোস্ট: Ahmed Shahin Shahin",status:"approved",pub:true}
+];
+
 const KEY="proyan_v5";let R=[],FR=[],isAdmin=false,page=1;const PER=20;
 // only records added in the admin panel (Firestore "records") are shown
 function load(){try{R=JSON.parse(localStorage.getItem("proyan_remote_records"))}catch(e){R=null}
- if(!Array.isArray(R))R=[];try{localStorage.removeItem(KEY)}catch(e){}}
+ if(!Array.isArray(R))R=[];REAL_ZAKIGANJ.forEach(function(r){if(!R.find(function(x){return String(x.id)===String(r.id)}))R.unshift(r)});try{localStorage.removeItem(KEY)}catch(e){}}
 function save(){}
-window.__paMergeRemote=function(remote){R=remote;rebuildAll()};
+window.__paMergeRemote=function(remote){R=remote.slice();REAL_ZAKIGANJ.forEach(function(r){if(!R.find(function(x){return String(x.id)===String(r.id)}))R.unshift(r)});rebuildAll()};
 function toast(k,err){const e=document.createElement("div");if(err)e.className="err";e.textContent=t(k);$("toast").appendChild(e);setTimeout(()=>e.remove(),3500)}
 const ok=()=>R.filter(r=>r.status=="approved"&&r.pub!==false);
 const show=id=>$(id).classList.remove("hide"),hideM=id=>$(id).classList.add("hide");

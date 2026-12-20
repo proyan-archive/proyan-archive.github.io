@@ -182,9 +182,6 @@ input::-webkit-calendar-picker-indicator{opacity:1;cursor:pointer}
   <div class="kpi"><span data-i="kToday"></span><b id="kToday">0</b></div>
   <div class="kpi"><span data-i="kYest"></span><b id="kYest">0</b></div>
   <div class="kpi"><span data-i="kMonth"></span><b id="kMonth">0</b></div>
-  <div class="kpi"><span data-i="kTotal"></span><b id="kTotal">0</b></div>
-  <div class="kpi kd"><span data-i="kDiv"></span><b id="kDiv">0</b></div>
-  <div class="kpi k5"><span data-i="kAge"></span><b id="kAge">0</b></div>
  </div>
  <div class="panel">
   <div class="ptitle" data-i="quick" style="display:none"></div>
@@ -607,8 +604,8 @@ function table(){
 }
 function kpis(){const a=ok();
  $("kToday").textContent=nb(a.filter(r=>r.date==TODAY).length);$("kYest").textContent=nb(a.filter(r=>r.date==YEST).length);
- $("kMonth").textContent=nb(a.filter(r=>r.date.startsWith(MONTH)).length);$("kTotal").textContent=nb(a.length);$("kDiv").textContent=nb(a.filter(r=>r.date>=iso(new Date(NOW.getTime()-6*864e5))).length);
- $("kAge").textContent=(()=>{const k=a.filter(r=>r.age>0);return k.length?nb(Math.round(k.reduce((s,r)=>s+r.age,0)/k.length)):(LANG=="bn"?"জানা নেই":"—")})();
+ $("kMonth").textContent=nb(a.filter(r=>r.date.startsWith(MONTH)).length);
+
  const p=R.filter(r=>r.status=="pending").length+CORR.filter(c=>!c.done).length;$("pendBadge").textContent=nb(p);$("pendBadge").classList.toggle("hide",!p||!isAdmin)}
 function resetAll(){$("fSearch").value="";$("fCause").value="all";$("fGen").value="all";$("fAge").value="all";$("fDate").value="";buildFilterLoc("all","all","all");page=1;apply()}
 // ---------- মোডাল ও CSV ----------

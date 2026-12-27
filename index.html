@@ -616,7 +616,7 @@ function zkUnion(r){const u=nf(r.union||"");if(ZK_UNIONS.includes(u))return u;if
  const map=[["পৌরসভা","জকিগঞ্জ পৌরসভা"],["বারহাল","বারহাল"],["বালিটেকা","বারহাল"],["বীরশ্রী","বীরশ্রী"],["বিরশ্রী","বীরশ্রী"],["কাজলসার","কাজলসার"],["খলাছড়া","খলাছড়া"],["জকিগঞ্জ সদর","জকিগঞ্জ সদর"],["সুলতানপুর","সুলতানপুর"],["বারঠাকুরী","বারঠাকুরী"],["কসকনকপুর","কসকনকপুর"],["মানিকপুর","মানিকপুর"]];
  for(const [k,v] of map)if(a.includes(k))return v;return "জানা নেই"}
 function zkOnly(list){return (list||[]).filter(r=>nf(r.upazila)=="জকিগঞ্জ").map(r=>{r.union=zkUnion(r);return r})}
-const KEY="proyan_v5";let R=[],FR=[],isAdmin=false,page=1;const PER=20;
+const KEY="proyan_v5";let R=[],FR=[],isAdmin=false,page=1;const PER=100;
 // only records added in the admin panel (Firestore "records") are shown
 function load(){try{R=JSON.parse(localStorage.getItem("proyan_remote_records"))}catch(e){R=null}
  if(!Array.isArray(R))R=[];R=zkOnly(R);zkOnly(REAL_ZAKIGANJ).forEach(function(r){if(!R.find(function(x){return String(x.id)===String(r.id)}))R.unshift(r)});try{localStorage.removeItem(KEY)}catch(e){}}
@@ -690,7 +690,7 @@ function apply(){
 const cb=c=>c.includes("সড়ক")?"w":c.includes("হৃদ")||c.includes("অপ")?"r":"";
 function table(){
  const tb=$("tbody");tb.innerHTML="";const n=FR.length,pages=Math.max(1,Math.ceil(n/PER));
- $("empty").classList.toggle("hide",n>0);$("pg").classList.toggle("hide",n==0);if(!n)return;
+ $("empty").classList.toggle("hide",n>0);$("pg").classList.toggle("hide",pages<=1);if(!n)return;
  if(page>pages)page=pages;const s=(page-1)*PER,e=Math.min(s+PER,n);
  FR.slice(s,e).forEach((r,i)=>{const tr=document.createElement("tr");tr.tabIndex=0;
   tr.onclick=()=>detail(r.id);tr.onkeydown=ev=>{if(ev.key=="Enter")detail(r.id)};

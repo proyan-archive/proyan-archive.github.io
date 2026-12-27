@@ -163,12 +163,26 @@ footer{background:var(--card)}
 /* updated date + theme in tab line, small font */
 .navutil{margin-left:auto;align-self:center;flex:none;display:inline-flex;align-items:center;gap:8px;color:#9FB0C7;font-size:10.5px;white-space:nowrap}
 .navutil .ib{font-size:10.5px;padding:2px 7px;line-height:1.5;border:1px solid rgba(255,255,255,.22);border-radius:8px}
-/* compact list rows: main info in one line, long details in the detail popup */
-#tbody td{padding:8px 10px;vertical-align:middle}
-#tbody td .sub{white-space:nowrap}
-.morebtn{font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--soft);color:var(--pri);border-radius:999px;padding:4px 12px;white-space:nowrap}
+/* compact list rows: row height = photo box (44px), details in the popup */
+#tbody tr{height:44px}
+#tbody td{padding:0 10px;vertical-align:middle;line-height:1.25}
+#tbody td .sub{white-space:nowrap;font-size:12px}
+#tbody td.ph{width:44px;padding:0}
+#tbody td.ph:empty::after{content:"";display:block;width:44px;height:44px;border-radius:8px;background:var(--soft)}
+.morebtn{font:inherit;font-size:11px;font-weight:600;line-height:1.4;cursor:pointer;border:1px solid var(--line);background:var(--soft);color:var(--pri);border-radius:999px;padding:2px 8px;white-space:nowrap}
 .morebtn:hover{border-color:var(--pri)}
-@media(max-width:720px){.cards tbody tr{padding:8px 12px;margin:8px}.cards td{padding:3px 0}.cards td .sub{white-space:normal}}
+@media(max-width:720px){
+ .cards #tbody tr{display:grid;grid-template-columns:26px 44px minmax(0,1fr) auto;grid-template-rows:22px 22px;column-gap:8px;align-items:center;height:44px;padding:0 8px;margin:6px 8px;overflow:hidden}
+ .cards #tbody td{display:block;padding:0;text-align:left;font-size:13.5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .cards #tbody td::before{display:none}
+ .cards #tbody td:nth-child(1){grid-column:1;grid-row:1/3}
+ .cards #tbody td.ph{display:block;grid-column:2;grid-row:1/3}
+ .cards #tbody td:nth-child(3){grid-column:3;grid-row:1;align-self:end}
+ .cards #tbody td:nth-child(4){grid-column:3;grid-row:2;align-self:start;font-size:12px}
+ .cards #tbody td:nth-child(5){grid-column:4;grid-row:1;align-self:end;text-align:right;font-size:12px}
+ .cards #tbody td:nth-child(6){grid-column:4;grid-row:2;align-self:start;text-align:right}
+ .cards #tbody td .sub{display:inline;white-space:nowrap}
+}
 .navutil .ib svg{width:11px;height:11px}
 /* tab line at very top (where updated line was) */
 .util nav{border-top:0;width:100%}

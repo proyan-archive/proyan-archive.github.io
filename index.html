@@ -177,12 +177,6 @@ input::-webkit-calendar-picker-indicator{opacity:1;cursor:pointer}
 
 <main class="wrap">
 <section id="tab-dashboard">
- <div class="memo"><h3 data-i="memT"></h3><p data-i="memP"></p></div>
- <div class="kpis">
-  <div class="kpi"><span data-i="kToday"></span><b id="kToday">0</b></div>
-  <div class="kpi"><span data-i="kYest"></span><b id="kYest">0</b></div>
-  <div class="kpi"><span data-i="kMonth"></span><b id="kMonth">0</b></div>
- </div>
  <div class="panel">
   <div class="ptitle" data-i="quick" style="display:none"></div>
   <div class="pills" id="divPills" style="display:none"></div>
@@ -195,16 +189,16 @@ input::-webkit-calendar-picker-indicator{opacity:1;cursor:pointer}
    <div><label for="fCause" data-i="lCause"></label><select id="fCause"></select></div>
    <div><label for="fAge" data-i="lAge"></label><select id="fAge"></select></div>
    <div><label for="fGen" data-i="lGen"></label><select id="fGen"></select></div>
-   <div><label for="fDate" data-i="lDate"></label><input type="date" id="fDate"></div>
+   <div><label for="fDate" data-i="lDateF"></label><input type="date" id="fDate"><div id="fDateBn" style="font-size:12.5px;color:var(--mut);margin-top:4px;min-height:16px"></div></div>
   </div>
-  <div class="bar">
+ </div>
+  <div class="bar" style="margin:0 0 10px;padding:0 2px;border-top:0">
    <span id="summary"></span>
    <span class="acts">
     <button class="btn" id="bToday" data-i="bToday"></button><button class="btn" id="bYest" data-i="bYest"></button>
     <button class="btn" id="bCsv" data-i="bCsv"></button><button class="btn" id="bReset" data-i="bReset"></button>
    </span>
   </div>
- </div>
  <div class="panel" style="padding:0;overflow:hidden">
   <div class="tw cards"><table>
    <thead><tr><th data-i="hSl"></th><th data-i="hPhoto"></th><th data-i="hName"></th><th data-i="hAge"></th><th data-i="hGen"></th><th data-i="hAddr"></th><th data-i="hCause"></th><th data-i="hPlace"></th><th data-i="hDate"></th><th data-i="hTime"></th><th data-i="hSrc"></th></tr></thead>
@@ -213,6 +207,12 @@ input::-webkit-calendar-picker-indicator{opacity:1;cursor:pointer}
   <div id="empty" class="empty hide"><b data-i="eT"></b><br><span data-i="eS"></span></div>
   <div class="pg" id="pg"></div>
  </div>
+ <div class="kpis" style="margin-top:18px">
+  <div class="kpi"><span data-i="kToday"></span><b id="kToday">0</b></div>
+  <div class="kpi"><span data-i="kYest"></span><b id="kYest">0</b></div>
+  <div class="kpi"><span data-i="kMonth"></span><b id="kMonth">0</b></div>
+ </div>
+ <div class="memo"><h3 data-i="memT"></h3><p data-i="memP"></p></div>
 </section>
 
 <section id="tab-analytics" class="hide">
@@ -332,7 +332,7 @@ demo:"⚠ এটি ডেমো/নমুনা ডেটা। নাম, স�
 updated:"হালনাগাদ",theme:"থিম",brand:"প্রয়াণ আর্কাইভ",tag:"জকিগঞ্জ উপজেলার মৃত্যুর নথিভুক্ত তথ্য ও পরিসংখ্যান",
 nList:"তালিকা",nAna:"বিশ্লেষণ",nSub:"তথ্য জমা দিন",nPol:"নীতিমালা",nAdm:"অ্যাডমিন",
 kToday:"আজ",kYest:"গতকাল",kMonth:"চলতি মাস",kTotal:"মোট রেকর্ড",kAge:"গড় বয়স",kDiv:"গত ৭ দিন",memT:"প্রতিটি জীবনই মূল্যবান ছিল",memP:"এই তালিকার প্রতিটি নাম একজন মানুষের গল্প, একটি পরিবারের অপূরণীয় শূন্যতা। সংখ্যার আড়ালে থাকা মানুষগুলোকে আমরা শ্রদ্ধা ও মর্যাদার সাথে স্মরণ করি। যাঁরা প্রিয়জন হারিয়েছেন, তাঁদের প্রতি আমাদের আন্তরিক সমবেদনা।",
-quick:"বিভাগ অনুযায়ী দ্রুত বাছাই",lSearch:"নাম / এলাকা / সূত্র",pSearch:"খুঁজুন...",lDiv:"বিভাগ",lDist:"জেলা",lUpa:"উপজেলা / থানা",lCause:"মৃত্যুর কারণ",lAge:"বয়সের ধরন",lAge2:"বয়স (বছর)",lGen:"লিঙ্গ",lDate:"মৃত্যুর তারিখ",lTime:"মৃত্যুর সময়",
+quick:"বিভাগ অনুযায়ী দ্রুত বাছাই",lSearch:"নাম / এলাকা / সূত্র",pSearch:"খুঁজুন...",lDiv:"বিভাগ",lDist:"জেলা",lUpa:"উপজেলা / থানা",lCause:"মৃত্যুর কারণ",lAge:"বয়সের ধরন",lAge2:"বয়স (বছর)",lGen:"লিঙ্গ",lDate:"মৃত্যুর তারিখ",lDateF:"মৃত্যুর তারিখ (বাংলা/English)",lTime:"মৃত্যুর সময়",
 aDiv:"সকল বিভাগ",aDist:"সকল জেলা",aUpa:"সকল উপজেলা",aCause:"সকল কারণ",aAge:"সকল বয়স",aGen:"সকল",
 bToday:"আজ",bYest:"গতকাল",bCsv:"CSV ডাউনলোড",bReset:"রিসেট",
 hSl:"ক্রমিক",hPhoto:"ছবি",hName:"নাম",hAge:"বয়স",hGen:"লিঙ্গ",hAddr:"ঠিকানা",hCause:"মৃত্যুর কারণ",hDate:"মৃত্যুর তারিখ",hTime:"মৃত্যুর সময়",hSrc:"সূত্র",
@@ -351,7 +351,7 @@ demo:"⚠ Demo / sample data. Names, figures and causes are fictional and not ta
 updated:"Last updated",theme:"Theme",brand:"Proyan Archive",tag:"Documented death records and statistics in Zakiganj",
 nList:"Records",nAna:"Analytics",nSub:"Submit data",nPol:"Policy",nAdm:"Admin",
 kToday:"Today",kYest:"Yesterday",kMonth:"This month",kTotal:"Total records",kAge:"Average age",kDiv:"Last 7 days",memT:"Every life mattered",memP:"Behind every entry is a person and a family who feel the loss. We remember them with respect and dignity, and extend our heartfelt sympathy to everyone mourning a loved one.",
-quick:"Quick filter by division",lSearch:"Name / area / source",pSearch:"Search...",lDiv:"Division",lDist:"District",lUpa:"Upazila / Thana",lCause:"Cause of death",lAge:"Age group",lAge2:"Age (years)",lGen:"Gender",lDate:"Date of death",lTime:"Time of death",
+quick:"Quick filter by division",lSearch:"Name / area / source",pSearch:"Search...",lDiv:"Division",lDist:"District",lUpa:"Upazila / Thana",lCause:"Cause of death",lAge:"Age group",lAge2:"Age (years)",lGen:"Gender",lDate:"Date of death",lDateF:"Date of death (বাংলা/English)",lTime:"Time of death",
 aDiv:"All divisions",aDist:"All districts",aUpa:"All upazilas",aCause:"All causes",aAge:"All ages",aGen:"All",
 bToday:"Today",bYest:"Yesterday",bCsv:"Download CSV",bReset:"Reset",
 hSl:"No.",hPhoto:"Photo",hName:"Name",hAge:"Age",hGen:"Gender",hAddr:"Address",hCause:"Cause of death",hDate:"Date of death",hTime:"Time of death",hSrc:"Source",
@@ -620,7 +620,8 @@ function rebuildAll(){
  kpis();apply();
 }
 // ---------- ফিল্টার ও টেবিল ----------
-function apply(){
+function showFDate(){const v=$("fDate").value,el=$("fDateBn");if(!el)return;if(!v){el.textContent=LANG=="bn"?"তারিখ বাছাই করুন (বাংলা/English)":"Pick a date (বাংলা/English)";return}const p=v.split("-");el.textContent=bnN(+p[2])+" "+MB[+p[1]-1]+", "+bnN(p[0])+" · "+(+p[2])+" "+ME[+p[1]-1]+", "+p[0]}
+function apply(){showFDate();
  const q=$("fSearch").value.trim().toLowerCase(),d=$("fDiv").value,z=$("fDist").value,u=$("fUpa").value,c=$("fCause").value,g=$("fGen").value,dt=$("fDate").value,a=$("fAge").value;
  FR=ok().filter(r=>{
   if(d!="all"&&nf(r.division)!=nf(d))return false;

@@ -143,14 +143,15 @@ footer{background:var(--card)}
 </style>
 <style>
 .thumb{width:44px;height:44px;border-radius:8px;object-fit:cover;display:block}
-/* header filters (cause / age type / gender) */
+/* search filters in header (name / union / date) */
 .top{flex-wrap:wrap}
 .top .brand{flex:none}
-.headfilters{margin-left:auto;display:grid;grid-template-columns:repeat(3,minmax(150px,190px));gap:10px;flex:1 1 480px;max-width:590px;justify-content:end}
-.headfilters label{color:#A9B8CC}
-.headfilters select{background:rgba(0,0,0,.35);border-color:rgba(255,255,255,.28);color:#fff}
-@media(max-width:760px){.headfilters{margin-left:0;max-width:none;flex-basis:100%;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
-@media print{.headfilters{display:none!important}}
+.headsearch{margin:0 0 0 auto;padding:12px 14px;flex:1 1 520px;max-width:680px;background:rgba(0,0,0,.22);border-color:rgba(255,255,255,.22);box-shadow:none}
+.headsearch .grid{margin-top:0;grid-template-columns:repeat(3,minmax(140px,1fr))}
+.headsearch label{color:#A9B8CC}
+.headsearch input,.headsearch select{background:rgba(0,0,0,.35);border-color:rgba(255,255,255,.28);color:#fff}
+@media(max-width:760px){.headsearch{margin-left:0;max-width:none;flex-basis:100%}.headsearch .grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
+@media print{.headsearch{display:none!important}}
 /* date/time picker fix */
 :root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:dark}
 input[type=date],input[type=time],input[type=datetime-local]{cursor:pointer}
@@ -173,11 +174,18 @@ input::-webkit-calendar-picker-indicator{opacity:1;cursor:pointer}
  <div class="top">
   <div class="logo"><img src="icon-192.png" alt="প্রয়াণ আর্কাইভ" style="width:100%;height:100%;object-fit:cover;border-radius:12px"></div>
   <div class="brand"><h1 data-i="brand"></h1><p data-i="tag"></p></div>
-  <div class="headfilters">
-   <div><label for="fCause" data-i="lCause"></label><select id="fCause"></select></div>
-   <div><label for="fAge" data-i="lAge"></label><select id="fAge"></select></div>
-   <div><label for="fGen" data-i="lGen"></label><select id="fGen"></select></div>
+ <div class="panel headsearch">
+  <div class="ptitle" data-i="quick" style="display:none"></div>
+  <div class="pills" id="divPills" style="display:none"></div>
+  <div class="grid">
+   <div><label for="fSearch" data-i="lSearch"></label><input id="fSearch" data-ip="pSearch"></div>
+   <div style="display:none"><label for="fDiv" data-i="lDiv"></label><select id="fDiv"></select></div>
+   <div style="display:none"><label for="fDist" data-i="lDist"></label><select id="fDist" disabled></select></div>
+   <div style="display:none"><label for="fUpa" data-i="lUpa"></label><select id="fUpa" disabled></select></div>
+   <div><label for="fUnion" data-i="lUnion"></label><select id="fUnion" disabled></select></div>
+   <div><label for="fDate" data-i="lDate"></label><input type="date" id="fDate"></div>
   </div>
+ </div>
  </div>
  <nav id="nav">
   <button data-tab="dashboard" class="on" data-i="nList"></button>
@@ -190,18 +198,6 @@ input::-webkit-calendar-picker-indicator{opacity:1;cursor:pointer}
 
 <main class="wrap">
 <section id="tab-dashboard">
- <div class="panel">
-  <div class="ptitle" data-i="quick" style="display:none"></div>
-  <div class="pills" id="divPills" style="display:none"></div>
-  <div class="grid">
-   <div><label for="fSearch" data-i="lSearch"></label><input id="fSearch" data-ip="pSearch"></div>
-   <div style="display:none"><label for="fDiv" data-i="lDiv"></label><select id="fDiv"></select></div>
-   <div style="display:none"><label for="fDist" data-i="lDist"></label><select id="fDist" disabled></select></div>
-   <div style="display:none"><label for="fUpa" data-i="lUpa"></label><select id="fUpa" disabled></select></div>
-   <div><label for="fUnion" data-i="lUnion"></label><select id="fUnion" disabled></select></div>
-   <div><label for="fDate" data-i="lDate"></label><input type="date" id="fDate"></div>
-  </div>
- </div>
   <div class="bar" style="margin:0 0 10px;padding:0 2px;border-top:0">
    <span id="summary"></span>
    <span class="acts">
@@ -619,11 +615,8 @@ function buildSubLoc(d,z,u){
  fill($("sUpa"),uu.map(x=>[x,ln(x)]),["",t("selUpa")]);$("sUpa").disabled=!uu.length;$("sUpa").value=uu.includes(u)?u:"";fillUnion("s");
 }
 function rebuildAll(){
- const v=i=>$(i).value,s={fc:v("fCause"),fa:v("fAge"),fg:v("fGen"),sc:v("sCause"),sg:v("sGen"),sp:v("sPlace")};
+ const v=i=>$(i).value,s={sc:v("sCause"),sg:v("sGen"),sp:v("sPlace")};
  const L={fd:v("fDiv"),fz:v("fDist"),fu:v("fUpa"),sd:v("sDiv"),sz:v("sDist"),su:v("sUpa")};
- fill($("fCause"),CAUSES.map(c=>[c,ln(c)]),["all",t("aCause")]);$("fCause").value=s.fc||"all";
- fill($("fAge"),AGES.map(g=>[g[0],agl(g)]),["all",t("aAge")]);$("fAge").value=s.fa||"all";
- fill($("fGen"),["পুরুষ","নারী"].map(g=>[g,ln(g)]),["all",t("aGen")]);$("fGen").value=s.fg||"all";
  fill($("sCause"),CAUSES.map(c=>[c,ln(c)]),["",t("sel")]);$("sCause").value=s.sc||"";
  fill($("sGen"),["পুরুষ","নারী"].map(g=>[g,ln(g)]),["",t("sel")]);$("sGen").value=s.sg||"";fill($("sPlace"),PLACES.map(c=>[c,ln(c)]),["",t("sel")]);$("sPlace").value=s.sp||"";
  buildFilterLoc(L.fd||"all",L.fz||"all",L.fu||"all");buildSubLoc(L.sd,L.sz,L.su);
@@ -631,15 +624,12 @@ function rebuildAll(){
 }
 // ---------- ফিল্টার ও টেবিল ----------
 function apply(){
- const q=$("fSearch").value.trim().toLowerCase(),d=$("fDiv").value,z=$("fDist").value,u=$("fUpa").value,c=$("fCause").value,g=$("fGen").value,dt=$("fDate").value,a=$("fAge").value;
+ const q=$("fSearch").value.trim().toLowerCase(),d=$("fDiv").value,z=$("fDist").value,u=$("fUpa").value,dt=$("fDate").value;
  FR=ok().filter(r=>{
   if(d!="all"&&nf(r.division)!=nf(d))return false;
   if(z!="all"&&nf(r.district)!=nf(z))return false;
   if(u!="all"&&nf(r.upazila)!=nf(u))return false;
   if($("fUnion").value!="all"&&nf(zkUnion(r))!=nf($("fUnion").value))return false;
-  if(c!="all"&&r.cause!=c)return false;
-  if(g!="all"&&r.gender!=g)return false;
-  if(a!="all"&&ageGrp(r.age)!=a)return false;
   if(dt&&r.date!=dt)return false;
   if(q&&!([r.name,r.address,r.union||"",(r.place||"")+" "+(r.placeNote||""),r.upazila,r.district,r.division,r.source].map(x=>x+" "+ln(x)).join(" ")).toLowerCase().includes(q))return false;
   return true}).sort((x,y)=>y.date.localeCompare(x.date)||(y.time||"").localeCompare(x.time||"")||y.id-x.id);
@@ -665,7 +655,7 @@ function kpis(){const a=ok();
  $("kMonth").textContent=nb(a.filter(r=>r.date.startsWith(MONTH)).length);
 
  const p=R.filter(r=>r.status=="pending").length+CORR.filter(c=>!c.done).length;$("pendBadge").textContent=nb(p);$("pendBadge").classList.toggle("hide",!p||!isAdmin)}
-function resetAll(){$("fSearch").value="";$("fCause").value="all";$("fGen").value="all";$("fAge").value="all";$("fDate").value="";buildFilterLoc("all","all","all");page=1;apply()}
+function resetAll(){$("fSearch").value="";$("fDate").value="";buildFilterLoc("all","all","all");page=1;apply()}
 // ---------- মোডাল ও CSV ----------
 function detail(id){const r=R.find(x=>x.id===id);if(!r)return;
  $("dName").textContent=ln(r.name);
@@ -806,7 +796,7 @@ function init(){
  $("lBn").onclick=()=>setLang("bn");$("lEn").onclick=()=>setLang("en");$("themeBtn").onclick=toggleTheme;
  $("fDiv").onchange=e=>{buildFilterLoc(e.target.value,"all","all");page=1;apply()};
  $("fDist").onchange=()=>{buildFilterLoc($("fDiv").value,$("fDist").value,"all");page=1;apply()};
- ["fCause","fAge","fGen","fDate","fUnion"].forEach(i=>$(i).onchange=()=>{page=1;apply()});$("fUpa").onchange=()=>{fillUnion("f");page=1;apply()};
+ ["fDate","fUnion"].forEach(i=>$(i).onchange=()=>{page=1;apply()});$("fUpa").onchange=()=>{fillUnion("f");page=1;apply()};
  $("fSearch").oninput=()=>{page=1;apply()};
  $("bToday").onclick=()=>{$("fDate").value=TODAY;page=1;apply()};$("bYest").onclick=()=>{$("fDate").value=YEST;page=1;apply()};
  $("bCsv").onclick=exportCsv;$("bReset").onclick=resetAll;

@@ -143,6 +143,14 @@ footer{background:var(--card)}
 </style>
 <style>
 .thumb{width:44px;height:44px;border-radius:8px;object-fit:cover;display:block}
+/* header filters (cause / age type / gender) */
+.top{flex-wrap:wrap}
+.top .brand{flex:none}
+.headfilters{margin-left:auto;display:grid;grid-template-columns:repeat(3,minmax(150px,190px));gap:10px;flex:1 1 480px;max-width:590px;justify-content:end}
+.headfilters label{color:#A9B8CC}
+.headfilters select{background:rgba(0,0,0,.35);border-color:rgba(255,255,255,.28);color:#fff}
+@media(max-width:760px){.headfilters{margin-left:0;max-width:none;flex-basis:100%;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
+@media print{.headfilters{display:none!important}}
 /* date/time picker fix */
 :root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:dark}
 input[type=date],input[type=time],input[type=datetime-local]{cursor:pointer}
@@ -164,7 +172,12 @@ input::-webkit-calendar-picker-indicator{opacity:1;cursor:pointer}
 <header><div class="wrap">
  <div class="top">
   <div class="logo"><img src="icon-192.png" alt="প্রয়াণ আর্কাইভ" style="width:100%;height:100%;object-fit:cover;border-radius:12px"></div>
-  <div><h1 data-i="brand"></h1><p data-i="tag"></p></div>
+  <div class="brand"><h1 data-i="brand"></h1><p data-i="tag"></p></div>
+  <div class="headfilters">
+   <div><label for="fCause" data-i="lCause"></label><select id="fCause"></select></div>
+   <div><label for="fAge" data-i="lAge"></label><select id="fAge"></select></div>
+   <div><label for="fGen" data-i="lGen"></label><select id="fGen"></select></div>
+  </div>
  </div>
  <nav id="nav">
   <button data-tab="dashboard" class="on" data-i="nList"></button>
@@ -186,9 +199,6 @@ input::-webkit-calendar-picker-indicator{opacity:1;cursor:pointer}
    <div style="display:none"><label for="fDist" data-i="lDist"></label><select id="fDist" disabled></select></div>
    <div style="display:none"><label for="fUpa" data-i="lUpa"></label><select id="fUpa" disabled></select></div>
    <div><label for="fUnion" data-i="lUnion"></label><select id="fUnion" disabled></select></div>
-   <div><label for="fCause" data-i="lCause"></label><select id="fCause"></select></div>
-   <div><label for="fAge" data-i="lAge"></label><select id="fAge"></select></div>
-   <div><label for="fGen" data-i="lGen"></label><select id="fGen"></select></div>
    <div><label for="fDate" data-i="lDate"></label><input type="date" id="fDate"></div>
   </div>
  </div>
